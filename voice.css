@@ -1,0 +1,205 @@
+/* voice.css - 最終安定版：Kiwi Maru適用、肉球要素で描画 */
+
+/* --- 1. 全体の背景と基本フォント設定 --- */
+body {
+  background-color: #f0ebe4 !important; /* 背景色を強制 */
+}
+
+/* --- 2. タイムラインの幹 --- */
+.reviews-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px 0;
+  display: block;
+}
+
+/* タイムラインの中央線（木の幹） */
+.reviews-timeline::after {
+  content: "";
+  position: absolute;
+  width: 14px; /* ★変更：少し太くしました */
+  /* background-color: #a0522d; */ /* ← 古い指定を削除 */
+  background-image: url(../img/wood-texture.png); /* ★変更：木目画像を指定 */
+  background-repeat: repeat-y; /* ★変更：縦方向にリピート */
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -7px; /* ★変更：幅の半分 */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4); /* ★変更：影を少し濃く */
+  z-index: 0;
+  display: block !important;
+}
+
+/* --- 3. レビューカード（ポラロイド写真風） --- */
+.review-fruit {
+  padding: 10px 40px;
+  position: relative !important; /* ★最重要: positionを強制★ */
+  width: 50%;
+  box-sizing: border-box;
+  margin-bottom: 50px;
+  z-index: 10;
+}
+
+.review-fruit__inner {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 15px 15px 40px 15px;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  color: #333;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: auto;
+  transform: none;
+}
+
+/* マスキングテープのデザイン */
+.review-fruit__inner::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 25px;
+  background-color: rgba(255, 224, 130, 0.7);
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 4. フォントと星のスタイル --- */
+.review-title {
+  font-family: "Kiwi Maru", sans-serif !important;
+  font-size: 1.1em;
+  margin-bottom: 8px;
+}
+.review-date {
+  font-size: 0.8em;
+  color: #777;
+  margin-bottom: 10px;
+}
+.review-stars {
+  color: #f39c12;
+  margin-bottom: 10px;
+}
+.review-comment {
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+/* --- 5. 左右の配置と傾き --- */
+.timeline-left {
+  left: 0;
+}
+.timeline-right {
+  left: 50%;
+}
+
+/* 傾きを復活 */
+.timeline-left .review-fruit__inner {
+  transform: rotate(-3deg);
+}
+.timeline-right .review-fruit__inner {
+  transform: rotate(4deg);
+}
+/* ホバーエフェクト */
+.review-fruit__inner:hover {
+  transform: scale(1.05) rotate(0deg) !important;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+  z-index: 120;
+}
+
+/* --- 6. 幹との接続部分 (画像表示・反転バージョン) --- */
+
+.pawprint-connector {
+  position: absolute !important;
+  width: 30px !important; /* 画像の幅に合わせて調整 */
+  height: auto !important;
+  z-index: 20 !important;
+  top: 20px !important;
+  display: block !important;
+}
+
+/* 左右の配置に合わせて位置を調整 */
+.timeline-left .pawprint-connector {
+  right: 10px !important; /* ★変更：幹の隣に配置 */
+  left: auto !important;
+}
+.timeline-right .pawprint-connector {
+  left: 10px !important; /* ★変更：幹の隣に配置 */
+  right: auto !important;
+
+  /* ★右側の肉球画像だけを左右に反転させる */
+  transform: scaleX(-1);
+}
+
+/* --- 7. モバイル表示の調整 (携帯では幹と装飾を非表示に) --- */
+@media (max-width: 768px) {
+  /* 幹と丸いあしあとを非表示にし、デザインを簡潔に */
+  .reviews-timeline::after,
+  .pawprint-connector {
+    display: none !important;
+  }
+
+  /* レビューカードを全て中央寄せのブロック要素に戻す */
+  .reviews-timeline {
+    padding: 10px;
+    display: block;
+  }
+
+  .review-fruit {
+    width: 95% !important;
+    padding: 0 10px;
+    margin: 0 auto 30px auto;
+    left: 0 !important;
+    transform: none !import;
+  }
+  .timeline-right {
+    left: 0 !important;
+  }
+  .review-fruit__inner {
+    transform: none !important;
+    padding: 15px 15px 25px 15px;
+  }
+}
+
+/* --- 8. ページネーションのスタイル --- */
+.pagination {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.pagination ul {
+  display: inline-flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.pagination li a {
+  display: block;
+  padding: 10px 15px;
+  background: #fff;
+  color: #c5a880;
+  text-decoration: none;
+  border-right: 1px solid #eee;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pagination li:last-child a {
+  border-right: none;
+}
+
+.pagination li a:hover {
+  background-color: #f9f6f0;
+}
+
+.pagination li.active a {
+  background-color: #c5a880;
+  color: #fff;
+  font-weight: bold;
+}

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      にくきゅう。重要事項説明書（キャンセルポリシー・延長料金規定）
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- 基本設定 --- */
+      :root {
+        --color-primary: #333;
+        --color-accent: #ff9800;
+        --color-danger: #c0392b;
+        --color-success: #1e8449;
+        --color-warning-bg: #fcf8e3;
+        --color-danger-bg: #f9ebea;
+        --color-success-bg: #e6f5e9;
+        --border-color: #ddd;
+      }
+
+      body {
+        font-family: "Noto Sans JP", sans-serif;
+        line-height: 1.7;
+        color: var(--color-primary);
+        background-color: #fdfdfd;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 25px;
+        background-color: #fff;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* --- タイポグラフィ (余白を調整) --- */
+      h1 {
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 10px; /* ボタンを置くため調整 */
+        border-bottom: 3px solid #333;
+        padding-bottom: 15px;
+      }
+
+      h2 {
+        font-size: 20px;
+        border-bottom: 2px solid var(--color-accent);
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+        margin-top: 35px;
+      }
+
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        padding-left: 10px;
+        border-left: 5px solid var(--color-accent);
+      }
+
+      p {
+        margin-bottom: 0.8em;
+      }
+
+      /* ★★★ ここから追加 ★★★ */
+      .button-wrapper {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .home-button {
+        display: inline-block;
+        padding: 10px 25px;
+        background-color: var(--color-accent);
+        color: black;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: opacity 0.3s;
+      }
+
+      .home-button:hover {
+        opacity: 0.8;
+      }
+      /* ★★★ ここまで追加 ★★★ */
+
+      /* --- テーブルスタイル (パディングを縮小) --- */
+      .table-wrapper {
+        overflow-x: auto;
+        margin-top: 10px;
+      }
+
+      .price-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        border: 1px solid var(--border-color);
+      }
+
+      .price-table th,
+      .price-table td {
+        border: 1px solid var(--border-color);
+        padding: 8px;
+        text-align: center;
+        vertical-align: middle;
+      }
+
+      .price-table th {
+        background-color: var(--color-accent);
+        color: black;
+        font-weight: 700;
+      }
+
+      /* 他のスタイルは省略せずにそのまま... */
+      .price-table .text-left {
+        text-align: left;
+      }
+      .price-table .bg-warning {
+        background-color: var(--color-warning-bg);
+      }
+      .price-table .bg-danger {
+        background-color: var(--color-danger-bg);
+      }
+      .price-table .bg-success {
+        background-color: var(--color-success-bg);
+      }
+      .table-note {
+        text-align: right;
+        font-size: 0.8em;
+        color: #555;
+        margin-top: 5px;
+      }
+      .card {
+        border: 1px solid var(--border-color);
+        background-color: #f9f9f9;
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 5px;
+      }
+      .card.border-danger {
+        border-left: 5px solid var(--color-danger);
+        background-color: var(--color-danger-bg);
+      }
+
+      /* --- 印刷設定 --- */
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      @media print {
+        body {
+          background-color: #fff;
+        }
+        .container {
+          box-shadow: none;
+          border: none;
+          margin: 0;
+          padding: 0;
+          max-width: 100%;
+        }
+        tr {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        /* ★★★ ボタンを印刷時に非表示にする ★★★ */
+        .button-wrapper {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>にくきゅう。重要事項説明書</h1>
+
+      <div class="button-wrapper">
+        <a href="/" class="home-button">ホームページへ戻る</a>
+      </div>
+
+      <section>
+        <h2>キャンセルポリシー・変更規定</h2>
+        <p>
+          当店では、お客様が安心してサービスをご利用いただけるよう、ご予約と同時に大切なペットのためのリソース（時間、スペース、スタッフ）を確保しています。これは、全てのお客様に公平にご利用枠を提供し、ペットの安全と安心を確保するために欠かせません。そのため、直前のキャンセルや無断キャンセルという「確保したリソースを活かせない選択」をされた場合、誠に恐れ入りますが、明確に定めたキャンセルポリシーに基づき料金が発生いたします。ご予約の際には、必ず以下の内容をご確認くださいますようお願い申し上げます。
+        </p>
+
+        <h3>① 通常期のキャンセル料金</h3>
+        <div class="table-wrapper">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th style="width: 30%">キャンセル時期</th>
+                <th>ペットホテル</th>
+                <th>一時預かり</th>
+                <th>ペットシッター</th>
+                <th>ペットタクシー</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left">ご利用日の3日前 20:00まで</td>
+                <td class="bg-warning">事務手数料 1,500円</td>
+                <td class="bg-success text-success font-weight-bold">無料</td>
+                <td class="bg-success text-success font-weight-bold">無料</td>
+                <td class="bg-warning">事務手数料 1,500円</td>
+              </tr>
+              <tr>
+                <td class="text-left">3日前 20:00以降 ～ 前日 20:00まで</td>
+                <td class="bg-warning text-danger font-weight-bold">
+                  料金の50%
+                </td>
+                <td class="bg-success text-success font-weight-bold">無料</td>
+                <td class="bg-success text-success font-weight-bold">無料</td>
+                <td class="bg-warning">事務手数料 1,500円</td>
+              </tr>
+              <tr class="bg-danger">
+                <td class="text-left">前日 20:00以降 ～ 当日</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+              </tr>
+              <tr class="bg-danger">
+                <td class="text-left">無断キャンセル</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+                <td class="text-danger font-weight-bold">料金の100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ペットホテルおよびペットタクシーサービスでは、上記のキャンセル料のほか、事務手数料
+          1,500円が別途発生します。
+        </p>
+        <h3>② 繁忙期の特別キャンセル料金</h3>
+        <div class="card">
+          <p class="text-center">
+            <strong
+              >以下の繁忙期期間中のご予約には、こちらの特別キャンセルポリシーが適用されます。</strong
+            >
+          </p>
+          <p
+            style="
+              text-align: center;
+              font-size: 0.9em;
+              color: #555;
+              line-height: 1.6;
+              margin: 0.5em 0 0 0;
+            "
+          >
+            年末年始: 12月25日 ～ 1月9日<br />
+            ゴールデンウィーク: 4月28日 ～ 5月8日<br />
+            夏期: 7月20日 ～ 8月31日<br />
+            シルバーウィーク: 9月中旬～下旬の連休（該当年のみ）
+          </p>
+        </div>
+        <div class="table-wrapper">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>キャンセル時期</th>
+                <th>繁忙期のキャンセル料</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ご利用日の14日前～2日前まで</td>
+                <td class="text-danger">お見積もり料金の50%</td>
+              </tr>
+              <tr>
+                <td>ご利用日の前日 20:00まで</td>
+                <td class="text-danger">お見積もり料金の80%</td>
+              </tr>
+              <tr>
+                <td>上記以降 ～ 当日</td>
+                <td class="text-danger">お見積もり料金の100%</td>
+              </tr>
+              <tr>
+                <td>無断キャンセル</td>
+                <td class="text-danger">お見積もり料金の100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ペットホテルおよびペットタクシーサービスでは、上記のキャンセル料のほか、事務手数料
+          1,500円が別途発生します。
+        </p>
+        <h3>③ ご予約の変更規定</h3>
+        <div class="table-wrapper">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th style="width: 30%">変更タイミング</th>
+                <th style="width: 20%">変更回数</th>
+                <th>料金</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">キャンセル料発生期間より<strong>前</strong></td>
+                <td>1回目</td>
+                <td class="text-success font-weight-bold">無料</td>
+              </tr>
+              <tr>
+                <td>2回目以降</td>
+                <td>
+                  事務手数料 1,500円のみ<br /><small
+                    >(ペットホテル/タクシーの場合)</small
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  キャンセル料発生期間に<strong>入ってから</strong>
+                </td>
+                <td class="text-danger font-weight-bold">
+                  一度キャンセル扱いとなり、規定のキャンセル料が発生
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>④ 天災（台風、地震など）によるキャンセル</h3>
+        <p>
+          台風や地震など、不可抗力によりご来店・ご訪問が困難になった場合（当店が客観的にサービス提供が困難と判断した場合に限る）は、キャンセル料は免除されます。ただし、ペットホテルとペットタクシーは予約管理費用として事務手数料（1,500円）のみご負担いただきます。
+        </p>
+      </section>
+
+      <section class="page-break-before">
+        <h2>お迎えの遅延・延長料金について</h2>
+        <p>
+          当店では、お客様とのお約束の時間を大切にし、お預かりしている一頭いっとうと丁寧に向き合う時間を確保するため、お迎え時間に関するルールを定めております。ご予定の変更がありましたら、お早めにご連絡いただくことで延長料金は抑えられます。お預かりしているペットたちの安全と安心を第一に考えた運営のため、ご理解いただきますようお願い申し上げます。
+        </p>
+
+        <h3>① ご連絡の有無による延長料金の違い</h3>
+        <div class="table-wrapper">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>状況</th>
+                <th>延長料金</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ご連絡あり</strong>の場合</td>
+                <td>
+                  予定時刻から15分間は延長料金なし。<br />
+                  15分を超えた場合、<strong>30分ごとに500円</strong>が発生します。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>ご連絡なし</strong>の場合</td>
+                <td>
+                  予定時刻を過ぎた時点から、<strong class="text-danger"
+                    >30分ごとに1,000円</strong
+                  >が発生します。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>② 最終お迎え時刻（20:00）を過ぎた場合</h3>
+        <div class="card border-danger">
+          <p>
+            いかなる場合も、ご来店によるお迎えは<strong>最終時刻を20:00まで</strong>とさせていただきます。20:00を過ぎてもお迎えが確認できない場合は、安全確保のため自動的に翌日までの宿泊扱いとなり、当日の延長料金に加え、以下の追加料金をご請求いたします。
+          </p>
+          <ul style="padding-left: 20px; margin-bottom: 0">
+            <li><strong>翌日分の宿泊料金：</strong> 2,200円</li>
+            <li><strong>当日予約手数料：</strong> 1,100円</li>
+          </ul>
+        </div>
+        <h3>③ お迎え予定日を過ぎた場合の緊急対応料金</h3>
+        <p>
+          お客様がお迎え予定日を過ぎてもご連絡なくお迎えがない場合、以下の緊急対応料金が、通常の宿泊料金に加えて発生いたします。
+        </p>
+        <div class="table-wrapper">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>経過日数</th>
+                <th>追加料金（1日あたり）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>最初の3日間（1～3日目）</td>
+                <td>
+                  通常料金に加え、<strong class="text-danger">1,100円</strong
+                  >の緊急対応料金が発生します。
+                </td>
+              </tr>
+              <tr>
+                <td>4日目以降</td>
+                <td>
+                  通常料金に加え、<strong class="text-danger">2,200円</strong
+                  >の緊急対応料金が発生します。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="button-wrapper">
+        <a href="/" class="home-button">ホームページへ戻る</a>
+      </div>
+    </div>
+  </body>
+</html>
